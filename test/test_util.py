@@ -958,10 +958,17 @@ class TestUtil:
             ({"connect": 0}, "less than or equal"),
             ({"read": "foo"}, "int, float or None"),
             ({"read": "1.0"}, "int, float or None"),
+            ({"connect": float("nan")}, "must be a finite number"),
+            ({"read": float("nan")}, "must be a finite number"),
+            ({"total": float("nan")}, "must be a finite number"),
+            ({"connect": float("inf")}, "must be a finite number"),
+            ({"read": float("inf")}, "must be a finite number"),
+            ({"total": float("inf")}, "must be a finite number"),
+            ({"total": float("-inf")}, "less than or equal"),
         ],
     )
     def test_invalid_timeouts(
-        self, kwargs: dict[str, int | bool], message: str
+        self, kwargs: dict[str, int | float | bool], message: str
     ) -> None:
         with pytest.raises(ValueError, match=message):
             Timeout(**kwargs)

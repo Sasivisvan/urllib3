@@ -1,0 +1,1 @@
+Changed ``urllib3.util.Timeout`` to raise ``ValueError`` for NaN and infinite timeout values, which were previously accepted and only failed later inside the socket.

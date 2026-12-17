@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 import time
 import typing
 from enum import Enum
@@ -136,7 +137,8 @@ class Timeout:
             used to specify in error messages.
         :return: The validated and casted version of the given value.
         :raises ValueError: If it is a numeric value less than or equal to
-            zero, or the type is not an integer, float, or None.
+            zero, if it is not finite (NaN or infinity), or the type is not an
+            integer, float, or None.
         """
         if value is None or value is _DEFAULT_TIMEOUT:
             return value
@@ -160,6 +162,11 @@ class Timeout:
                     "Attempted to set %s timeout to %s, but the "
                     "timeout cannot be set to a value less "
                     "than or equal to 0." % (name, value)
+                )
+            if not math.isfinite(value):
+                raise ValueError(
+                    "Attempted to set %s timeout to %s, but the "
+                    "timeout must be a finite number." % (name, value)
                 )
         except TypeError:
             raise ValueError(
